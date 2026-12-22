@@ -20,7 +20,8 @@ if TYPE_CHECKING:
 
     from tmpl.catalog import Policy
 
-HK_VERSION = "2.1.0"
+# Keep equal to the hk tool pin in templates/root/template.toml.
+HK_VERSION = "2.18.0"
 HK_PACKAGE = f"package://github.com/jdx/hk/releases/download/v{HK_VERSION}/hk@{HK_VERSION}#"
 HK_HOOKS = ("pre-commit", "pre-push", "fix", "check")
 FIXING_HOOKS = ("pre-commit", "fix")

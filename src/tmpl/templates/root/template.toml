@@ -43,7 +43,8 @@ force_add = true
 
 [[fragment]]
 sink = "mise.tools"
-data = { hk = "latest" }
+# Keep equal to HK_VERSION in sinks.py.
+data = { hk = "2.18.0" }
 
 [[fragment]]
 sink = "mise.tasks"
