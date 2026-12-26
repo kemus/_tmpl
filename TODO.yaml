@@ -1,0 +1,165 @@
+---
+schema_version: 1
+updated_on: "2026-12-26"
+notes: |-
+  ## Tool options
+
+  Evaluate offering each dev tool below as an optional addition, asked only when a selected template renders a file the
+  tool checks. Options are grouped by file type and role, and each group is a tool option (SPECS §4.1): any of its
+  tools, each at its own stage, or `none`. For example, any template with a YAML file asks:
+
+  - YAML linter: `yamllint`, `none`
+  - YAML formatter: `yamlfmt`, `prettier`
+
+  The defaults are `yamllint` and `yamlfmt`, or `yamllint` and `prettier` when a JS/TS template is selected.
+
+  The selection machinery supports rendered-file filters and layer-dependent defaults (SPECS §4.1). Interactive
+  `init` asks applicable tool groups; `--unit` uses defaults and `--opt` overrides. Evaluate and add the groups below.
+todos:
+  TODO0001:
+    name: "Decide whether to keep this project"
+    status: "open"
+    details: |-
+      - [ ] Figure out if I want to keep this at all
+  TODO0002:
+    name: "Ask about tool groups only for rendered files and set layer-dependent defaults"
+    status: "completed"
+    section: "Tool options"
+    details: "- [x] Ask a tool group only when the selected layers render a file it checks, with defaults that
+              can depend on other\n      layers (`prettier` as the formatter when a JS/TS layer is present)."
+  TODO0003:
+    name: "Evaluate Ruff as the default Python linter and formatter"
+    status: "open"
+    section: "Python (`lang/python`)"
+    details: "- [ ] ruff: Python linter and formatter, always on today; evaluate it as the default of a linter
+              group and a formatter\n      group that also offer `none`."
+  TODO0004:
+    name: "Evaluate yamllint as the default YAML linter"
+    status: "open"
+    section: "YAML (every repo: `.github/workflows/ci.yml`)"
+    details: |-
+      - [ ] yamllint: YAML linter; the default.
+  TODO0005:
+    name: "Evaluate ryl as an alternative YAML linter"
+    status: "open"
+    section: "YAML (every repo: `.github/workflows/ci.yml`)"
+    details: |-
+      - [ ] ryl: a Rust YAML linter; evaluate as an alternative to yamllint.
+  TODO0006:
+    name: "Evaluate yamlfmt as the default YAML formatter outside JS/TS templates"
+    status: "open"
+    section: "YAML (every repo: `.github/workflows/ci.yml`)"
+    details: |-
+      - [ ] yamlfmt: YAML formatter; the default outside JS/TS templates.
+  TODO0007:
+    name: "Evaluate Prettier as the default YAML, JSON, and Markdown formatter with JS/TS templates"
+    status: "open"
+    section: "YAML (every repo: `.github/workflows/ci.yml`)"
+    details: |-
+      - [ ] prettier: formatter for YAML, JSON and Markdown; the default formatter for those types with JS/TS templates.
+  TODO0008:
+    name: "Evaluate Taplo for TOML linting and formatting"
+    status: "open"
+    section: "TOML (every repo: `.config/mise/config.toml`, `.config/tmpl.toml`; Python: `pyproject.toml`)"
+    details: |-
+      - [ ] taplo: TOML linter and formatter.
+  TODO0009:
+    name: "Evaluate rumdl for Markdown linting and fixes"
+    status: "open"
+    section: "Markdown (every repo: `AGENTS.md`; `kind/cli`: `README.md`)"
+    details: |-
+      - [ ] rumdl: Markdown linter and fixer.
+  TODO0010:
+    name: "Evaluate Vale for prose style linting"
+    status: "open"
+    section: "Markdown (every repo: `AGENTS.md`; `kind/cli`: `README.md`)"
+    details: |-
+      - [ ] vale: prose style linter; needs `vale sync` and a cache path for downloaded styles.
+  TODO0011:
+    name: "Evaluate Lychee for link checking"
+    status: "open"
+    section: "Markdown (every repo: `AGENTS.md`; `kind/cli`: `README.md`)"
+    details: |-
+      - [ ] lychee: link checker; needs network, so likely pre-push or CI only.
+  TODO0012:
+    name: "Evaluate hk builtins for checking and formatting generated Pkl"
+    status: "open"
+    section: "Pkl (every repo: `.config/hk.pkl`)"
+    details: |-
+      - [ ] pkl: hk's `pkl` and `pkl_format` builtins, to check and format the generated `hk.pkl`.
+  TODO0013:
+    name: "Evaluate ShellCheck for shell linting"
+    status: "open"
+    section: "Shell (no template renders shell scripts yet)"
+    details: |-
+      - [ ] shellcheck: shell linter.
+  TODO0014:
+    name: "Evaluate shfmt for shell formatting"
+    status: "open"
+    section: "Shell (no template renders shell scripts yet)"
+    details: |-
+      - [ ] shfmt: shell formatter, which follows `.editorconfig`.
+  TODO0015:
+    name: "Evaluate actionlint for GitHub Actions workflows"
+    status: "open"
+    section: "GitHub Actions (every repo: `.github/workflows/ci.yml`)"
+    details: |-
+      - [ ] actionlint: workflow syntax, expressions, and shellcheck on `run:` steps.
+  TODO0016:
+    name: "Evaluate zizmor for workflow security linting"
+    status: "open"
+    section: "GitHub Actions (every repo: `.github/workflows/ci.yml`)"
+    details: |-
+      - [ ] zizmor: workflow security linter.
+  TODO0017:
+    name: "Evaluate pinact for pinning GitHub Actions references"
+    status: "open"
+    section: "GitHub Actions (every repo: `.github/workflows/ci.yml`)"
+    details: |-
+      - [ ] pinact: pins `uses:` references to commit SHAs with a version comment.
+  TODO0018:
+    name: "Evaluate ghalint for workflow and action policy checks"
+    status: "open"
+    section: "GitHub Actions (every repo: `.github/workflows/ci.yml`)"
+    details: |-
+      - [ ] ghalint: workflow and action policy checks, such as explicit job permissions.
+  TODO0019:
+    name: "Evaluate typos for spell checking code and prose"
+    status: "open"
+    section: "Any file (every repo)"
+    details: |-
+      - [ ] typos: spell checker for code and prose.
+  TODO0020:
+    name: "Evaluate editorconfig-checker for EditorConfig conformance"
+    status: "open"
+    section: "Any file (every repo)"
+    details: |-
+      - [ ] editorconfig-checker: checks files against the generated `.editorconfig`.
+  TODO0021:
+    name: "Evaluate Gitleaks for secret scanning"
+    status: "open"
+    section: "Any file (every repo)"
+    details: |-
+      - [ ] gitleaks: secret scanner.
+  TODO0022:
+    name: "Evaluate additional hk hygiene builtins"
+    status: "open"
+    section: "Any file (every repo)"
+    details: "- [ ] hk hygiene builtins beyond the enabled `check_merge_conflict`, `trailing_whitespace` and
+              `newlines`:\n      `byte_order_marker`, `check_added_large_files`,
+              `check_executables_have_shebangs`, `check_symlinks`,\n      `detect_private_key`,
+              `fix_smart_quotes`, `mixed_line_ending`, `no_commit_to_branch`."
+  TODO0023:
+    name: "Decide whether Renovate should become a tool option or stay a feature"
+    status: "open"
+    section: "Any file (every repo)"
+    details: |-
+      - [ ] Renovate: already the `deps-update` feature; decide whether it joins this option model or stays a feature.
+  TODO0024:
+    name: "Allow a Git ref for the new version in cross-release checks"
+    status: "open"
+    section: "Release checks"
+    details: "- [ ] Let `mise run cross-release` take a Git ref (commit or branch) for NEW, not only a version,
+              so it can run on the\n      pushed PR branch before `main` and the tag move. Today
+              `scripts/cross-release-check` installs\n      `git+https://github.com/kemus/_tmpl@v<version>`, so
+              it can only check a release that is already tagged."

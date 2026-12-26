@@ -173,7 +173,7 @@ empty tool tables. Only `tools` options can declare `files` or `default_by_layer
 `default` applies. For example, a YAML formatter group can use
 `default = { yamlfmt = "pre-commit" }` and
 `default_by_layer = { "lang/ts" = { prettier = "pre-commit" } }`. A saved answer, including `none`, wins over
-either default even when the selected layers change. Individual new tool groups remain evaluations in `TODO.md`;
+either default even when the selected layers change. Individual new tool groups remain evaluations in `TODO.yaml`;
 the shipped Python checker group uses `files = ["*.py"]`.
 
 ### 4.2 Support matrix (kind × lang)
